@@ -1,0 +1,18 @@
+{
+  // Compatibility windows-linux
+  "files.eol": "\n",
+  // Nice to not have chaotic lines
+  "editor.rulers": [
+    88,
+    120
+  ],
+  // Zen Mode config
+  "zenMode.centerLayout": false,
+  "zenMode.hideLineNumbers": false,
+  // Reduce my number of spelling mistakes
+  "cSpell.enabled": true,
+  "cSpell.userWords": [
+    "Astrafy",
+    "astrafy"
+  ],
+}
