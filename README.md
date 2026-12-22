@@ -2,9 +2,9 @@
 
 This project uses Terraform to provision Google Cloud resources for a data warehouse.
 
-- [ ] Create a new Google Cloud project.
-- [ ] Provision a service account with the necessary BigQuery permissions.
-- [ ] Create the BigQuery datasets for staging and data marts.
+- [x] Create a new Google Cloud project.
+- [x] Provision a service account with the necessary BigQuery permissions.
+- [x] Create the BigQuery datasets for staging and data marts.
 
 ## Requirements
 
@@ -23,6 +23,34 @@ They are tracked in `skills-lock.json`. Install or restore them with:
 
 ```bash
 npx skills install
+```
+
+## Setup
+
+Before making any resources we need to authenticate with Google Cloud using Application Default Credentials (ADC):
+
+```bash
+gcloud auth application-default login
+```
+
+We can continue with:
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+Terraform will ask for the required variables that have not been provided. Alternatively, define them in a `terraform.tfvars` file, which Terraform loads automatically.
+
+Once everything is up we can go to the [Google Cloud Console](https://console.cloud.google.com/welcome).
+
+No service account key is created. To run dbt as the service account, use ADC impersonation or Workload Identity Federation.
+
+To remove the provisioned resources:
+
+```bash
+terraform destroy
 ```
 
 ## References
