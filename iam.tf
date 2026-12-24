@@ -17,6 +17,17 @@ resource "google_project_iam_member" "job_user" {
   depends_on = [google_project_service.required_services["bigquery.googleapis.com"]]
 }
 
+# dbt v2 requires the BigQuery Read Session User role to connect to BigQuery.
+# See https://docs.getdbt.com/docs/platform/connect-data-platform/connect-bigquery?version=2.0&name=Fusion#required-permissions
+resource "google_project_iam_member" "read_session_user" {
+  project = google_project.astrafy_project.project_id
+  role    = "roles/bigquery.readSessionUser"
+  member  = google_service_account.dbt_account.member
+
+  depends_on = [google_project_service.required_services["bigquery.googleapis.com"]]
+}
+
+
 resource "google_bigquery_dataset_iam_member" "data_editor" {
   for_each = google_bigquery_dataset.datasets
 

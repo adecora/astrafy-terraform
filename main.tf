@@ -9,7 +9,8 @@ resource "google_project" "astrafy_project" {
 resource "google_project_service" "required_services" {
   for_each = toset([
     "iam.googleapis.com",
-    "bigquery.googleapis.com"
+    "bigquery.googleapis.com",
+    "bigquerystorage.googleapis.com"
   ])
 
   project            = google_project.astrafy_project.project_id
