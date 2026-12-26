@@ -37,6 +37,10 @@ resource "google_bigquery_dataset_iam_member" "data_editor" {
   member     = google_service_account.dbt_account.member
 }
 
+resource "google_service_account_key" "dbt_key" {
+  service_account_id = google_service_account.dbt_account.name
+}
+
 resource "google_service_account_iam_member" "local_impersonation" {
   service_account_id = google_service_account.dbt_account.name
   role               = "roles/iam.serviceAccountTokenCreator"

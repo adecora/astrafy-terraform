@@ -45,7 +45,13 @@ Terraform will ask for the required variables that have not been provided. Alter
 
 Once everything is up we can go to the [Google Cloud Console](https://console.cloud.google.com/welcome).
 
-No service account key is created. To run dbt as the service account, use ADC impersonation or Workload Identity Federation.
+A JSON key is created for the `dbt-user` service account and exposed through the sensitive `dbt_service_account_keyfile` output. Retrieve it with:
+
+```bash
+terraform output -raw dbt_service_account_keyfile > dbt-user-keyfile.json
+```
+
+Alternatively, to avoid long-lived keys, use ADC impersonation or Workload Identity Federation.
 
 To remove the provisioned resources:
 
