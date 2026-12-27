@@ -59,6 +59,10 @@ To remove the provisioned resources:
 terraform destroy
 ```
 
+## Demo
+
+Watch the [Terraform demo](https://drive.google.com/file/d/1iFNbbCl_Mxlz_jFRExCZeIQxG7LCR7lO/view?usp=drive_link).
+
 ## References
 
 - [Terraform Google Provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs)
